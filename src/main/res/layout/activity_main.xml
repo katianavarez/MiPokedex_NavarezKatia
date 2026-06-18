@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:background="@color/yellow_bc">
+
+
+    <ImageView
+        android:id="@+id/imPokeball"
+        android:layout_width="270dp"
+        android:layout_height="270dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/pokeball"
+        android:layout_marginTop="30dp"/>
+
+    <ImageView
+        android:id="@+id/imStarOutline"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginRight="10dp"
+        android:layout_marginTop="10dp"
+        app:layout_constraintBottom_toTopOf="@+id/imPokeball"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/star_outline" />
+
+    <TextView
+        android:id="@+id/tvName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/nombre"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        style="@style/Nombre" />
+
+    <TextView
+        android:id="@+id/tvNumber"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/numero"
+        app:layout_constraintTop_toBottomOf="@id/tvName"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="90dp"
+        style="@style/Numero"/>
+
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardInfo"
+        android:layout_width="400dp"
+        android:layout_height="460dp"
+        android:layout_marginTop="220dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/tvTipo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="56dp"
+                android:background="@drawable/badge_tipo_amarillo"
+                android:text="@string/tipo"
+                style="@style/Tipo"
+                android:textStyle="bold"
+
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/lblAltura"
+                style="@style/Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Altura"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvTipo" />
+
+            <TextView
+                android:id="@+id/tvAltura"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/altura"
+                style="@style/Valor"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintStart_toEndOf="@id/lblAltura"
+                app:layout_constraintTop_toBottomOf="@+id/tvTipo"/>
+
+            <TextView
+                android:id="@+id/lblPeso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/Label"
+                android:text="Peso"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/lblAltura"
+                android:layout_marginStart="34dp"
+                android:layout_marginTop="20dp"/>
+
+            <TextView
+                android:id="@+id/tvPeso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/peso"
+                style="@style/Valor"
+                app:layout_constraintStart_toEndOf="@id/lblPeso"
+                app:layout_constraintTop_toBottomOf="@+id/tvAltura"
+                android:layout_marginTop="20dp"
+                android:layout_marginStart="24dp"/>
+
+            <TextView
+                android:id="@+id/lblHabilidad"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Habilidad"
+                style="@style/Label"
+                app:layout_constraintTop_toBottomOf="@id/tvTipo"
+                app:layout_constraintStart_toEndOf="@id/tvAltura"
+                android:layout_marginTop="24dp"
+                android:layout_marginStart="46dp"/>
+
+            <TextView
+                android:id="@+id/tvHabilidad"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/habilidad"
+                style="@style/Valor"
+                app:layout_constraintTop_toBottomOf="@id/lblHabilidad"
+                app:layout_constraintStart_toEndOf="@id/tvPeso"
+                android:layout_marginStart="44dp"
+                android:layout_marginTop="8dp"/>
+
+            <TextView
+                android:id="@+id/tvDescripcion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/descripcion"
+                style="@style/Descripcion"
+                app:layout_constraintTop_toBottomOf="@id/tvPeso"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="40dp"
+                android:paddingHorizontal="34dp"/>
+
+            <ImageView
+                android:id="@+id/imArbok"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:src="@drawable/arbok"
+                app:layout_constraintTop_toBottomOf="@id/tvDescripcion"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="30dp"
+                android:layout_marginTop="6dp"/>
+
+            <TextView
+                android:id="@+id/tvArbok"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/arbok"
+                style="@style/Nav"
+                app:layout_constraintTop_toBottomOf="@id/imArbok"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="22dp"
+                android:layout_marginTop="4dp"/>
+
+            <ImageView
+                android:id="@+id/imRaichu"
+                android:layout_width="90dp"
+                android:layout_height="90dp"
+                android:src="@drawable/raichu"
+                app:layout_constraintTop_toBottomOf="@id/tvDescripcion"
+                app:layout_constraintStart_toEndOf="@id/imArbok"
+                android:layout_marginStart="200dp"
+                />
+
+            <TextView
+                android:id="@+id/tvRaichu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/raichu"
+                style="@style/Nav"
+                app:layout_constraintTop_toBottomOf="@id/imRaichu"
+                app:layout_constraintStart_toEndOf="@id/tvArbok"
+                android:layout_marginStart="160dp"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <ImageView
+        android:id="@+id/imPikachu"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:src="@drawable/pikachu"
+        android:elevation="8dp"
+        app:layout_constraintTop_toTopOf="@id/cardInfo"
+        app:layout_constraintStart_toStartOf="@id/cardInfo"
+        app:layout_constraintEnd_toEndOf="@id/cardInfo"
+        android:layout_marginTop="-160dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

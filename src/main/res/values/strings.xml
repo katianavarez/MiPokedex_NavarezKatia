@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">ComposePokedex</string>
+    <string name="nombre">Pikachu</string>
+    <string name="numero">#025</string>
+    <string name="tipo">Eléctrico</string>
+    <string name="altura">0,4m</string>
+    <string name="peso">6,0kg</string>
+    <string name="habilidad">Elec. Estática</string>
+    <string name="descripcion">Cuando se enfada, este Pokémon descarga la
+    energía que almacena en el interior de las bolsas de las mejillas.</string>
+    <string name="arbok">Arbok N.º 0024</string>
+    <string name="raichu">Raichu N.º 0026</string>
+
+</resources>

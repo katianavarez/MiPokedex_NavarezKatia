@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Nombre">
+        <item name="android:textSize">36sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#FFFFFF</item>
+    </style>
+
+    <style name="Numero">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textColor">#555555</item>
+    </style>
+
+    <style name="Tipo">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#555555</item>
+    </style>
+
+    <style name="Label">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#CC0000</item>
+    </style>
+
+    <style name="Valor">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">#555555</item>
+    </style>
+
+    <style name="Descripcion">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">#555555</item>
+        <item name="android:gravity">center</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+    </style>
+
+    <style name="Nav">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">#555555</item>
+    </style>
+
+</resources>
