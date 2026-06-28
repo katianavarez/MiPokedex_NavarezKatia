@@ -37,156 +37,32 @@ import navarez.katia.composepokedex.components.Ability
 import navarez.katia.composepokedex.components.Chip
 import navarez.katia.composepokedex.components.PokemonNav
 import navarez.katia.composepokedex.domain.Pokemon
+import navarez.katia.composepokedex.navigation.PokedexNavigation
 import navarez.katia.composepokedex.ui.theme.ComposePokedexTheme
 import navarez.katia.composepokedex.ui.theme.ElectricYellow
 import navarez.katia.composepokedex.ui.theme.White
 
 class MainActivity : ComponentActivity() {
-    val pokemon = Pokemon(
-        "Pikachu",
-        25,
-        "Eléctrico",
-        "Cuando se enfada, este Pokémon descarga la energía que almacena en el interior de las bolsas de las mejillas.",
-        0.4f,
-        6f,
-        true,
-        "Gruñido",
-        R.drawable.pikachu)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             ComposePokedexTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        pokemon = pokemon,
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                PokedexNavigation()
                 }
             }
         }
     }
-}
 
 @Composable
-fun PokemonHeader(name: String, number: Int, fav: Boolean) {
-    Row(Modifier.fillMaxWidth().padding(15.dp), horizontalArrangement = Arrangement.SpaceBetween){
-        Column {
-            Text(
-                name,
-                fontSize = 28.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color.White
-            )
-            Text(
-                "${number}",
-                modifier = Modifier.align(Alignment.End),
-                fontSize = 24.sp
-            )
-        }
-
-        Box() {
-            Image(
-                painter = painterResource(R.drawable.pokeball),
-                contentDescription = "Pokeball image",
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.size(220.dp).offset(30.dp, 45.dp)
-            )
-            Image(
-                painter = painterResource(
-                    if (fav) R.drawable.star_filled else R.drawable.star_outline
-                ),
-                contentDescription = if (fav) "Yellow star filled" else "Yellow star outlilned",
-                modifier = Modifier.align(Alignment.TopEnd)
-            )
-        }
-    }
-}
-
-@Composable
-fun PokemonCard(name: String, number: Int, description: String, type: String, weight: Float,
-                height: Float, ability: String, image: Int){
-    Box(contentAlignment = Alignment.TopCenter) {
-        Image(
-            painter = painterResource(image),
-            contentDescription = "Imagen de Pokemon",
-            Modifier.offset(0.dp, -140.dp)
-                .zIndex(2f)
-                .size(180.dp)
-
-        )
-        Card(Modifier.fillMaxWidth().fillMaxHeight(),
-            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
-            colors = CardDefaults.cardColors(containerColor = White)){
-            Column(Modifier.fillMaxWidth()) {
-                Chip(type, ElectricYellow,
-                    Modifier.padding(top = 50.dp).align(Alignment.CenterHorizontally))
-
-                Row(Modifier.fillMaxWidth()
-                    .align(Alignment.CenterHorizontally)
-                    .padding(top = 15.dp),
-                    horizontalArrangement = Arrangement.SpaceEvenly) {
-                        Column {
-                            Ability("Row", "Altura    ", "${height}")
-                            Ability("Row", "Peso    ", "${weight}")
-                        }
-
-                    Ability("Column", "Habilidad    ", ability)
-                }
-
-                Row(Modifier.fillMaxWidth()
-                    .align(Alignment.CenterHorizontally)
-                    .padding(top = 44.dp, start = 25.dp, end = 25.dp)) {
-                    Text(description,
-                        fontSize = 18.sp,
-                        textAlign = TextAlign.Center)
-                }
-
-                Row(
-                    Modifier.fillMaxWidth()
-                        .align(Alignment.CenterHorizontally)
-                        .padding(top = 200.dp, start = 16.dp, end = 16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    PokemonNav("left", R.drawable.arbok, "Arbok", 24)
-                    PokemonNav("right", R.drawable.raichu, "Raichu", 26)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun Greeting(pokemon: Pokemon, modifier: Modifier = Modifier) {
-    Column (Modifier.background(ElectricYellow, RectangleShape)) {
-        PokemonHeader(pokemon.name, pokemon.number, pokemon.fav)
-        PokemonCard(pokemon.name, pokemon.number, pokemon.description,
-            pokemon.type, pokemon.weight, pokemon.height,
-            pokemon.ability, pokemon.image)
-    }
+fun Greeting(name: String, modifier: Modifier = Modifier) {
+    Text("Hola Android")
 }
 
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
     ComposePokedexTheme {
-        Greeting(Pokemon(
-            "Pikachu",
-            25,
-            "Eléctrico",
-            "Cuando se enfada, este Pokémon descarga la energía que almacena en el interior de las bolsas de las mejillas.",
-            0.4f,
-            6f,
-            true,
-            "Gruñido",
-            R.drawable.pikachu))
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun PokemonHeaderPreview() {
-    ComposePokedexTheme {
-        PokemonHeader("Pikachu", 25, true)
+        Greeting("Android")
     }
 }
